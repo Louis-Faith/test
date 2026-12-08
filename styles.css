@@ -97,3 +97,114 @@ footer{padding:27px 6%;display:flex;align-items:center;justify-content:space-bet
 .calendar-status{max-width:440px;min-height:0;margin:0;color:#776447;font:11px/1.6 var(--sans);text-align:center}
 .calendar-status:empty{display:none}
 @media(max-width:680px){.calendar-action-wrap{width:100%;margin-top:25px}.calendar-button{width:min(100%,330px);min-height:56px;padding:0 16px;font-size:9px;letter-spacing:1.2px}.calendar-hint{font-size:7px;letter-spacing:1.2px}.calendar-status{font-size:10px;padding:0 8px}}
+
+/* LUXURY WEDDING DATE EXPERIENCE — midnight, champagne and soft-gold atmosphere */
+.date-section{
+  background:
+    radial-gradient(ellipse at 50% 22%, rgba(212,183,141,.18) 0%, rgba(212,183,141,.055) 27%, transparent 58%),
+    radial-gradient(ellipse at 8% 78%, rgba(143,153,183,.12), transparent 38%),
+    radial-gradient(ellipse at 94% 58%, rgba(212,183,141,.10), transparent 34%),
+    linear-gradient(145deg,#202438 0%,#171a27 48%,#242638 100%);
+  color:#f8f3e9;overflow:hidden;
+}
+.date-section:before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:min(78vw,920px);height:min(78vw,920px);min-width:520px;min-height:520px;
+  left:50%;top:115px;transform:translateX(-50%);border-radius:50%;
+  border:1px solid rgba(212,183,141,.13);
+  box-shadow:0 0 0 22px rgba(212,183,141,.025),0 0 0 58px rgba(212,183,141,.018),0 0 100px rgba(212,183,141,.08);
+  animation:dateHalo 12s ease-in-out infinite alternate;
+}
+.date-section:after{
+  content:"✦";position:absolute;z-index:-1;pointer-events:none;inset:0;height:auto;
+  display:block;color:rgba(231,207,168,.16);font:clamp(220px,35vw,460px)/1 var(--serif);
+  text-align:center;padding-top:260px;
+  background:
+    radial-gradient(circle at 14% 20%,rgba(255,245,221,.5) 0 1px,transparent 2px),
+    radial-gradient(circle at 84% 32%,rgba(255,245,221,.42) 0 1px,transparent 2px),
+    radial-gradient(circle at 22% 72%,rgba(255,245,221,.35) 0 1px,transparent 2px),
+    radial-gradient(circle at 78% 82%,rgba(255,245,221,.38) 0 1px,transparent 2px),
+    radial-gradient(ellipse at 50% 100%,rgba(212,183,141,.12),transparent 68%);
+  animation:dateSparkle 8s ease-in-out infinite alternate;
+}
+@keyframes dateHalo{from{opacity:.55;transform:translateX(-50%) scale(.97)}to{opacity:1;transform:translateX(-50%) scale(1.035)}}
+@keyframes dateSparkle{from{opacity:.45}to{opacity:.9}}
+.date-section>.section-label{color:#b9b4b0}
+.date-section>.section-label i{color:#d4b78d}
+.date-intro{position:relative;z-index:1}
+.date-intro .eyebrow{color:#d4b78d}
+.date-intro h2{color:#f8f3e9;text-shadow:0 8px 35px rgba(0,0,0,.2)}
+.date-intro h2 em{color:#e4c99f}
+.date-number{
+  display:inline-block;position:relative;margin-top:8px;padding:13px 32px 17px;
+  color:#f8f0e2;font-size:clamp(52px,8vw,88px);letter-spacing:7px;
+  text-shadow:0 0 32px rgba(212,183,141,.3);
+}
+.date-number:before,.date-number:after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:72%;height:1px;background:linear-gradient(90deg,transparent,rgba(212,183,141,.8),transparent)}
+.date-number:before{top:0}.date-number:after{bottom:0}
+.date-number span{color:#d4b78d}
+.date-location{color:#c0b8ac;letter-spacing:2.2px}
+.event-timeline{border-color:rgba(212,183,141,.32)}
+.event{border-color:rgba(212,183,141,.25)}
+.event-no,.event-detail>p{color:#d4b78d}
+.event-time{color:#f5eee3}
+.event-time small{color:#c5aa83}
+.event-detail h3{color:#f5eee3}
+.event-detail>span{color:#c0bbc0}
+.event-detail a{color:#e2c99f;border-color:#b4936b}
+.event-symbol{color:#d4b78d}
+.countdown-wrap{border-color:rgba(212,183,141,.32)}
+.countdown-wrap>p{color:#d4b78d}
+.countdown-wrap .countdown strong{color:#f8f3e9}
+.countdown-wrap .countdown span{color:#c9bda9}
+.countdown-wrap .countdown>b{color:#d4b78d}
+.cinematic-countdown{border-color:rgba(228,201,159,.65);box-shadow:0 28px 90px rgba(0,0,0,.28),0 0 55px rgba(212,183,141,.08)}
+@media(max-width:680px){
+ .date-section{padding:68px 8% 88px;background:radial-gradient(ellipse at 50% 18%,rgba(212,183,141,.17),transparent 48%),linear-gradient(160deg,#202438 0%,#171a27 58%,#242638 100%)}
+ .date-section:before{top:125px;min-width:390px;min-height:390px;width:115vw;height:115vw;box-shadow:0 0 0 14px rgba(212,183,141,.025),0 0 0 34px rgba(212,183,141,.018),0 0 65px rgba(212,183,141,.07)}
+ .date-section:after{padding-top:205px;font-size:220px}
+ .date-intro{padding:42px 0 38px}
+ .date-number{font-size:clamp(48px,13vw,68px);letter-spacing:4px;padding:12px 12px 15px}
+ .date-number span{padding:0 5px}
+ .date-location{font-size:8px;letter-spacing:1.4px}
+ .event-timeline{margin-bottom:58px}
+}
+@media(prefers-reduced-motion:reduce){.date-section:before,.date-section:after{animation:none}}
+
+
+/* CINEMATIC CHAMPAGNE SPARKLES — layered behind the wedding-date content */
+.date-section{isolation:isolate;position:relative}
+.date-sparkle-field{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.95}
+.date-sparkle-field:before,.date-sparkle-field:after{content:"";position:absolute;inset:-8% -4%;pointer-events:none}
+.date-sparkle-field:before{
+  background-image:
+    radial-gradient(2px 2px at 8% 13%,rgba(255,239,204,.95) 45%,transparent 70%),
+    radial-gradient(1.5px 1.5px at 18% 38%,rgba(230,199,147,.9) 45%,transparent 70%),
+    radial-gradient(2px 2px at 31% 17%,rgba(255,247,224,.9) 45%,transparent 70%),
+    radial-gradient(1px 1px at 43% 57%,rgba(255,239,204,.85) 45%,transparent 70%),
+    radial-gradient(2px 2px at 58% 11%,rgba(255,247,224,.9) 45%,transparent 70%),
+    radial-gradient(1.5px 1.5px at 69% 34%,rgba(230,199,147,.9) 45%,transparent 70%),
+    radial-gradient(2px 2px at 82% 18%,rgba(255,239,204,.95) 45%,transparent 70%),
+    radial-gradient(1.5px 1.5px at 94% 47%,rgba(255,247,224,.85) 45%,transparent 70%),
+    radial-gradient(2px 2px at 12% 73%,rgba(230,199,147,.85) 45%,transparent 70%),
+    radial-gradient(1px 1px at 37% 88%,rgba(255,247,224,.8) 45%,transparent 70%),
+    radial-gradient(2px 2px at 73% 78%,rgba(255,239,204,.9) 45%,transparent 70%),
+    radial-gradient(1.5px 1.5px at 89% 91%,rgba(230,199,147,.85) 45%,transparent 70%);
+  background-size:100% 100%;
+  filter:drop-shadow(0 0 5px rgba(236,204,151,.75));
+  animation:champagneTwinkle 4.8s ease-in-out infinite alternate;
+}
+.date-sparkle-field:after{
+  background-image:
+    radial-gradient(ellipse at 15% 28%,rgba(230,199,147,.22),transparent 14%),
+    radial-gradient(ellipse at 86% 21%,rgba(255,239,204,.18),transparent 13%),
+    radial-gradient(ellipse at 77% 68%,rgba(230,199,147,.16),transparent 17%),
+    radial-gradient(ellipse at 21% 84%,rgba(255,239,204,.14),transparent 15%);
+  transform:scale(1);
+  animation:champagneGlow 9s ease-in-out infinite alternate;
+}
+.date-section>.section-label,.date-section>.date-intro,.date-section>.cinematic-countdown,.date-section>.event-timeline{position:relative;z-index:1}
+@keyframes champagneTwinkle{0%{opacity:.32;transform:translate3d(0,0,0) scale(.98)}45%{opacity:.9}100%{opacity:.52;transform:translate3d(0,-9px,0) scale(1.015)}}
+@keyframes champagneGlow{from{opacity:.45;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+@media(max-width:680px){.date-sparkle-field:before{background-size:100% 100%;filter:drop-shadow(0 0 4px rgba(236,204,151,.7))}.date-sparkle-field:after{opacity:.75}}
+@media(prefers-reduced-motion:reduce){.date-sparkle-field:before,.date-sparkle-field:after{animation:none}}
