@@ -42,6 +42,47 @@ if(calendarButton){
  });
 }
 
+// Full-bleed landing background reel: slow cinematic cross-fades and Ken Burns motion.
+const heroBackgroundSlides=[...document.querySelectorAll('.hero-bg-slide')];
+if(heroBackgroundSlides.length>1){
+ let backgroundIndex=0,backgroundTimer=null;
+ const reducedBackgroundMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function advanceBackground(){
+  heroBackgroundSlides[backgroundIndex].classList.remove('is-active');
+  backgroundIndex=(backgroundIndex+1)%heroBackgroundSlides.length;
+  heroBackgroundSlides[backgroundIndex].classList.add('is-active');
+ }
+ if(!reducedBackgroundMotion){
+  backgroundTimer=window.setInterval(()=>{if(!document.hidden)advanceBackground()},7200);
+  document.addEventListener('visibilitychange',()=>{
+   window.clearInterval(backgroundTimer);
+   if(!document.hidden)backgroundTimer=window.setInterval(advanceBackground,7200);
+  });
+ }
+}
+
+// Landing-page cinematic photo reel: cross-fade the couple's own photographs.
+const heroSlides=[...document.querySelectorAll('.hero-slide')];
+if(heroSlides.length>1){
+ const heroCaptions=['THE TWO OF US','A MOMENT TO KEEP','FOREVER STARTS HERE'];
+ const heroCaption=$('#heroPhotoCaption'),heroIndex=$('#heroPhotoIndex'),heroProgress=$('#heroSlideProgress');
+ let heroSlideIndex=0,heroSlideTimer=null;
+ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function advanceHeroSlide(){
+  heroSlides[heroSlideIndex].classList.remove('is-active');
+  heroSlideIndex=(heroSlideIndex+1)%heroSlides.length;
+  heroSlides[heroSlideIndex].classList.add('is-active');
+  if(heroCaption)heroCaption.textContent=heroCaptions[heroSlideIndex]||'KONDWANI & FORTUNE';
+  if(heroIndex)heroIndex.textContent='FIG. '+String(heroSlideIndex+1).padStart(2,'0')+' — '+(heroCaptions[heroSlideIndex]||'OUR STORY');
+  if(heroProgress){heroProgress.classList.remove('playing');void heroProgress.offsetWidth;heroProgress.classList.add('playing')}
+ }
+ if(!reducedMotion){
+  if(heroProgress)heroProgress.classList.add('playing');
+  heroSlideTimer=window.setInterval(()=>{if(!document.hidden)advanceHeroSlide()},5800);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){window.clearInterval(heroSlideTimer)}else{window.clearInterval(heroSlideTimer);heroSlideTimer=window.setInterval(advanceHeroSlide,5800)}});
+ }
+}
+
 // Chapter navigation follows the section currently in view.
 const navLinks=[...document.querySelectorAll('.chapter-nav a')];
 const navObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});

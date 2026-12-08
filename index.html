@@ -28,6 +28,14 @@
 
   <main>
     <section class="hero chapter" id="home">
+      <div class="hero-ambience" aria-hidden="true"></div>
+      <div class="hero-background-reel" id="heroBackgroundReel" aria-hidden="true">
+        <img class="hero-bg-slide is-active" src="assets/couple-portrait.webp" alt="">
+        <img class="hero-bg-slide" src="assets/couple-moment.webp" alt="">
+        <img class="hero-bg-slide" src="assets/couple-full-portrait.webp" alt="">
+        <span class="hero-bg-vignette"></span><span class="hero-bg-lightwash"></span>
+      </div>
+      <div class="hero-monogram" aria-hidden="true"><span>K</span><i>&amp;</i><span>F</span></div>
       <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> THE NEXT CHAPTER BEGINS</p>
@@ -37,9 +45,15 @@
         <a href="#story" class="discover">TURN THE PAGE <span>↘</span></a>
       </div>
       <div class="hero-photo-wrap">
-        <div class="hero-photo-frame"><img src="assets/couple-portrait.webp" alt="Kondwani and Fortune together"></div>
-        <span class="photo-index">FIG. 01 — THE TWO OF US</span>
+        <div class="hero-photo-frame hero-slideshow" id="heroSlideshow" aria-label="Kondwani and Fortune photo slideshow">
+          <img class="hero-slide is-active" src="assets/couple-portrait.webp" alt="Kondwani and Fortune together">
+          <img class="hero-slide" src="assets/couple-moment.webp" alt="A special moment with Kondwani and Fortune" loading="eager">
+          <img class="hero-slide" src="assets/couple-full-portrait.webp" alt="Kondwani and Fortune celebrating their love" loading="eager">
+          <span class="hero-photo-caption" id="heroPhotoCaption">THE TWO OF US</span>
+        </div>
+        <span class="photo-index" id="heroPhotoIndex">FIG. 01 — THE TWO OF US</span>
         <span class="photo-stamp">SAVE<br>THE<br>DATE</span>
+        <div class="hero-slide-progress" aria-hidden="true"><i id="heroSlideProgress"></i></div>
       </div>
       <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><div class="scroll-line"></div><span>01 / 05</span></div>
       <div class="hero-sideword">FOREVER, STARTING HERE</div>
