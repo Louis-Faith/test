@@ -22,28 +22,23 @@ function tick(){
 }
 tick();setInterval(tick,1000);
 
-// One-tap, cross-platform calendar invitation (.ics) with two reminders.
+// Open a pre-filled Google Calendar event directly; never download an .ics file.
+// Google Calendar's universal event URL works on Android, iPhone and desktop.
 const calendarButton=$('#addToCalendar');
 if(calendarButton){
  calendarButton.addEventListener('click',()=>{
-  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-  const eventLines=[
-   'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kondwani and Fortune//Wedding Invitation//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',
-   'BEGIN:VTIMEZONE','TZID:Africa/Blantyre','BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:+0200','TZOFFSETTO:+0200','TZNAME CAT','END:STANDARD','END:VTIMEZONE',
-   'BEGIN:VEVENT','UID:kondwani-fortune-wedding-20261226@wedding-invitation','DTSTAMP:'+stamp,
-   'DTSTART;TZID=Africa/Blantyre:20261226T080000','DTEND;TZID=Africa/Blantyre:20261226T170000',
-   'SUMMARY:Kondwani & Fortune — Wedding Day','DESCRIPTION:Join Kondwani and Fortune as they begin their forever. Ceremony starts at 8:00 AM.','LOCATION:Christ Embassy Church, Area 49, Lilongwe, Malawi','STATUS:CONFIRMED','TRANSP:OPAQUE',
-   'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Tomorrow is Kondwani & Fortune’s wedding!','END:VALARM',
-   'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:Kondwani & Fortune’s wedding begins in one hour.','END:VALARM',
-   'END:VEVENT','END:VCALENDAR'
-  ];
-  const blob=new Blob([eventLines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
-  const url=URL.createObjectURL(blob),link=document.createElement('a');
-  link.href=url;link.download='Kondwani-and-Fortune-Wedding.ics';link.style.display='none';
-  document.body.appendChild(link);link.click();link.remove();
+  const params=new URLSearchParams({
+   action:'TEMPLATE',
+   text:'Kondwani & Fortune — Wedding Day',
+   dates:'20261226T080000/20261226T170000',
+   ctz:'Africa/Blantyre',
+   details:'Join Kondwani and Fortune as they begin their forever. Ceremony starts at 8:00 AM.\n\nSuggested reminders: 1 day before and 1 hour before. Please check your calendar notification settings.',
+   location:'Christ Embassy Church, Area 49, Lilongwe, Malawi'
+  });
+  const calendarUrl='https://calendar.google.com/calendar/render?'+params.toString();
   const status=$('#calendarStatus');
-  if(status)status.textContent='Your calendar file is ready. Open it and choose your calendar app to save the event and reminders.';
-  window.setTimeout(()=>URL.revokeObjectURL(url),30000);
+  if(status)status.textContent='Opening your calendar with the wedding details. Review the event and tap Save. Reminder notifications follow your calendar app settings.';
+  window.location.href=calendarUrl;
  });
 }
 
