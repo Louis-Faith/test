@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171a27">
+  <meta name="description" content="Kondwani & Fortune — a story, a promise, a forever. 26 December 2026, Lilongwe, Malawi.">
+  <title>Kondwani & Fortune — The Beginning of Forever</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="monogram" href="#home" aria-label="Back to beginning">K<span>&</span>F</a>
+    <div class="topbar-note">A LOVE STORY IN CHAPTERS <i>✳</i> MALAWI · 2026</div>
+    <button class="sound-toggle" id="soundToggle" aria-label="Toggle music panel"><span class="sound-bars"><i></i><i></i><i></i></span><span>SOUND ON</span></button>
+  </header>
+
+  <nav class="chapter-nav" aria-label="Story navigation">
+    <a href="#home" class="active" data-chapter="01"><span>01</span><b>Start</b></a>
+    <a href="#story" data-chapter="02"><span>02</span><b>Our story</b></a>
+    <a href="#moments" data-chapter="03"><span>03</span><b>Moments</b></a>
+    <a href="#details" data-chapter="04"><span>04</span><b>The day</b></a>
+    <a href="#rsvp" data-chapter="05"><span>05</span><b>RSVP</b></a>
+  </nav>
+
+  <main>
+    <section class="hero chapter" id="home">
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE NEXT CHAPTER BEGINS</p>
+        <h1>Kondwani <em>&</em><br><span>Fortune</span></h1>
+        <p class="hero-description">Two lives. One beautiful promise.<br>A forever we get to celebrate together.</p>
+        <div class="hero-meta"><span>26 DECEMBER 2026</span><i>✳</i><span>LILONGWE, MALAWI</span></div>
+        <a href="#story" class="discover">TURN THE PAGE <span>↘</span></a>
+      </div>
+      <div class="hero-photo-wrap">
+        <div class="hero-photo-frame"><img src="assets/couple-portrait.webp" alt="Kondwani and Fortune together"></div>
+        <span class="photo-index">FIG. 01 — THE TWO OF US</span>
+        <span class="photo-stamp">SAVE<br>THE<br>DATE</span>
+      </div>
+      <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><div class="scroll-line"></div><span>01 / 05</span></div>
+      <div class="hero-sideword">FOREVER, STARTING HERE</div>
+    </section>
+
+    <section class="story-section chapter" id="story">
+      <div class="section-label"><span>CHAPTER 02</span><i>✳</i><span>THE STORY</span></div>
+      <div class="story-grid">
+        <div class="story-photo story-quote-card" aria-label="The best is yet to come">
+          <div class="quote-orbit quote-orbit-one"></div><div class="quote-orbit quote-orbit-two"></div>
+          <span class="quote-kicker">A PROMISE FOR TOMORROW</span>
+          <span class="quote-star">✳</span>
+          <p>The best<br>is <em>yet</em> to<br>come.</p>
+          <span class="quote-rule"></span>
+          <span class="quote-initials">K <i>&</i> F</span>
+        </div>
+        <div class="story-text">
+          <p class="eyebrow">A LITTLE BIT OF MAGIC</p>
+          <h2>Somehow,<br>we found <em>home.</em></h2>
+          <p>Some moments become memories. Some people become home. And some stories are simply meant to be shared.</p>
+          <p>We would be honoured to have you with us as we turn the page and begin this beautiful new chapter together.</p>
+          <div class="signature">Kondwani <span>&</span> Fortune</div>
+          <div class="story-date">26 · 12 · 2026</div>
+        </div>
+      </div>
+      <div class="floating-note">A DAY TO REMEMBER<br><strong>A LIFETIME TO TREASURE</strong></div>
+    </section>
+
+    <section class="moments-section chapter" id="moments">
+      <div class="section-label"><span>CHAPTER 03</span><i>✳</i><span>THE PHOTO JOURNAL</span></div>
+      <div class="moments-heading"><div><p class="eyebrow">LITTLE PIECES OF FOREVER</p><h2>Our <em>moments.</em></h2></div><p class="moments-hint">A few frames from<br>our favourite story.</p></div>
+      <div class="deck" id="deck" aria-label="Interactive couple photo slideshow">
+        <button class="deck-card card-back card-three" data-index="3" aria-label="Show invitation photograph"><img src="assets/save-the-date.jpg" alt="Save the date card"><span>04 — THE DATE IS SET</span></button>
+        <button class="deck-card card-back card-two" data-index="2" aria-label="Show full portrait"><img src="assets/couple-full-portrait.webp" alt="Full portrait of the couple"><span>03 — FOREVER STARTS HERE</span></button>
+        <button class="deck-card card-back card-one" data-index="1" aria-label="Show couple portrait"><img src="assets/couple-portrait.webp" alt="Couple portrait"><span>02 — THE JOY OF US</span></button>
+        <figure class="deck-card card-front" id="frontCard"><img src="assets/couple-moment.webp" alt="A special moment together" id="deckImage"><figcaption><span id="deckCaption">01 — A MOMENT TO KEEP</span><span id="deckCount">01 / 04</span></figcaption></figure>
+      </div>
+      <div class="deck-controls"><button id="deckPrev" aria-label="Previous photograph">←</button><div class="deck-progress"><span id="deckCurrent">01</span><div><i id="deckBar"></i></div><span>04</span></div><button id="deckNext" aria-label="Next photograph">→</button></div>
+      <p class="deck-instruction">TAP THE STACK OR USE THE ARROWS TO TURN THROUGH OUR MEMORIES</p>
+    </section>
+
+    <section class="date-section chapter" id="details">
+      <div class="section-label"><span>CHAPTER 04</span><i>✳</i><span>THE WEDDING DAY</span></div>
+      <div class="date-intro"><p class="eyebrow">THE DAY WE SAY “I DO”</p><h2>Circle the date.<br><em>Be part of our story.</em></h2><div class="date-number">26<span>·</span>12<span>·</span>26</div><p class="date-location">SATURDAY · LILONGWE, MALAWI</p>
+        <div class="calendar-action-wrap">
+          <button class="calendar-button" id="addToCalendar" type="button"><span class="calendar-button-icon" aria-hidden="true">＋</span><span>ADD TO MY CALENDAR</span><span class="calendar-button-arrow" aria-hidden="true">↗</span></button>
+          <p class="calendar-hint">SAVE THE DATE · REMINDERS INCLUDED</p>
+          <p class="calendar-status" id="calendarStatus" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="cinematic-countdown">
+        <div class="countdown-kicker"><span></span> THE MOMENT IS GETTING CLOSER <span></span></div>
+        <h3>Until <em>forever</em> begins</h3>
+        <p class="countdown-date-line">26 DECEMBER 2026 <i>✦</i> LILONGWE, MALAWI</p>
+        <div class="countdown" aria-label="Time remaining until the wedding">
+          <div class="count-unit"><strong id="days">---</strong><span>DAYS</span></div><b>:</b>
+          <div class="count-unit"><strong id="hours">--</strong><span>HOURS</span></div><b>:</b>
+          <div class="count-unit"><strong id="minutes">--</strong><span>MINUTES</span></div><b>:</b>
+          <div class="count-unit"><strong id="seconds">--</strong><span>SECONDS</span></div>
+        </div>
+        <div class="countdown-flourish"><span></span> K <i>✦</i> F <span></span></div>
+      </div>
+      <div class="event-timeline">
+        <article class="event"><div class="event-no">01</div><div class="event-time">08:00 <small>AM</small></div><div class="event-detail"><p>THE CEREMONY</p><h3>Christ Embassy Church</h3><span>Area 49 · Lilongwe</span><a href="https://www.google.com/maps/search/?api=1&query=Christ+Embassy+Church+Area+49+Lilongwe+Malawi" target="_blank" rel="noopener">GET DIRECTIONS ↗</a></div><div class="event-symbol">✳</div></article>
+        <article class="event"><div class="event-no">02</div><div class="event-time">AFTER <small>THE CEREMONY</small></div><div class="event-detail"><p>THE RECEPTION</p><h3>Kumbali Country Lodge</h3><span>Area 44 · Lilongwe</span><a href="https://www.google.com/maps/dir/?api=1&destination=Kumbali+Country+Lodge%2C+Area+44%2C+Lilongwe%2C+Malawi" target="_blank" rel="noopener">GET DIRECTIONS ↗</a></div><div class="event-symbol">✳</div></article>
+      </div>
+    </section>
+
+    <section class="rsvp-section chapter" id="rsvp">
+      <div class="rsvp-art"><img src="assets/couple-moment.webp" alt="Kondwani and Fortune"><div class="rsvp-art-note">WE SAVED<br>A PLACE<br><em>for you.</em></div></div>
+      <div class="rsvp-content">
+        <div class="section-label"><span>CHAPTER 05</span><i>✳</i><span>YOUR INVITATION</span></div>
+        <p class="eyebrow">THE STORY IS BETTER WITH YOU</p>
+        <h2>Will you be<br>there <em>with us?</em></h2>
+        <p class="rsvp-intro">Your presence would mean the world to us. Let us know if you'll be joining the celebration.</p>
+        <form id="rsvpForm">
+          <label>YOUR FULL NAME<input name="full_name" required maxlength="120" placeholder="Enter your name"></label>
+          <label>EMAIL ADDRESS<input name="email" type="email" required placeholder="you@example.com"></label>
+          <label>PHONE NUMBER<input name="phone" type="tel" placeholder="+265..."></label>
+          <div class="form-two"><label>WILL YOU ATTEND?<select name="attendance" required><option value="">Choose one</option><option value="yes">Joyfully accepts</option><option value="no">Regretfully declines</option></select></label><label>GUESTS<select name="guest_count"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
+          <label>A NOTE FOR US <textarea name="notes" rows="2" maxlength="500" placeholder="Optional message"></textarea></label>
+          <button class="submit-button" type="submit">SEND MY RSVP <span>↗</span></button><p class="form-status" id="rsvpStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="wishes-section">
+      <div><p class="eyebrow">A LITTLE LOVE GOES A LONG WAY</p><h2>Leave a note<br><em>for our forever.</em></h2><p class="wishes-copy">A blessing, a wish, or a few words from the heart. We'd love to keep them.</p></div>
+      <form id="wishForm"><label>YOUR NAME<input name="name" required maxlength="80" placeholder="Your name"></label><label>YOUR MESSAGE<textarea name="message" required maxlength="500" rows="3" placeholder="Write something lovely..."></textarea></label><button class="submit-button" type="submit">SEND YOUR WISH <span>↗</span></button><p class="form-status" id="wishStatus" aria-live="polite"></p></form>
+      <div class="wish-wall" id="wishWall"><p class="empty-note">YOUR WORDS WILL LIVE HERE ♡</p></div>
+    </section>
+
+    <section class="music-drawer" id="musicDrawer" aria-label="Music player">
+      <div class="music-art">♫</div><div class="music-meta"><small>KONDWANI & FORTUNE SOUND TRACKS</small><strong id="trackName">Running Mate — Onesimus</strong><span id="trackStatus">ADD YOUR MUSIC FILES TO THE MUSIC FOLDER</span></div>
+      <div class="music-controls"><button id="musicPrev" aria-label="Previous track">|◀</button><button id="musicPlay" aria-label="Play or pause">▶</button><button id="musicNext" aria-label="Next track">▶|</button><button id="musicRepeat" aria-label="Toggle repeat" class="repeat">↻</button></div>
+      <audio id="audioPlayer" preload="none"></audio>
+    </section>
+
+    <footer><a class="monogram" href="#home">K<span>&</span>F</a><p>MADE WITH LOVE · 26 DECEMBER 2026</p><a href="#home">BACK TO THE BEGINNING ↑</a></footer>
+  </main>
+  <script src="config.js"></script><script src="app.js"></script>
+</body>
+</html>
